@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusEvents (Mock)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Məzmunu keç</a>
+  <header class="topbar">
+    <div class="brand">CampusEvents</div>
+    <nav class="nav-actions">
+      <button id="btn-login-nav" class="ghost">Daxil ol</button>
+      <button id="btn-logout" class="ghost hidden">Çıxış</button>
+      <div id="profile-name" class="profile hidden"></div>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <!-- Daxil ol -->
+    <section id="screen-login" class="screen" aria-label="Daxil ol">
+      <div class="card auth-card">
+        <h1>Daxil ol</h1>
+        <form id="login-form">
+          <label>Email
+            <input type="email" id="login-email" placeholder="student@uni.edu" required />
+          </label>
+          <label>Şifrə
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </label>
+          <button type="submit" class="primary">Daxil ol</button>
+        </form>
+        <p class="muted">Hesabın yoxdur? <a href="#" id="link-register">Qeydiyyat</a></p>
+        <p id="login-error" class="error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Qeydiyyat -->
+    <section id="screen-signup" class="screen hidden" aria-label="Qeydiyyat">
+      <div class="card auth-card">
+        <h1>Qeydiyyat</h1>
+        <form id="signup-form">
+          <label>Ad Soyad
+            <input type="text" id="signup-name" placeholder="Ad Soyad" required />
+          </label>
+          <label>Email
+            <input type="email" id="signup-email" placeholder="student@uni.edu" required />
+          </label>
+          <label>Şifrə
+            <input type="password" id="signup-password" placeholder="••••••••" required />
+          </label>
+          <label>Şifrənin təkrarı
+            <input type="password" id="signup-password2" placeholder="••••••••" required />
+          </label>
+          <button type="submit" class="primary">Hesab yarat</button>
+        </form>
+        <p class="muted">Artıq hesabın var? <a href="#" id="link-back-login">Daxil ol</a></p>
+        <p id="signup-error" class="error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="screen-dashboard" class="screen hidden" aria-label="Dashboard">
+      <div class="page-head">
+        <div>
+          <h2 id="welcome-text">Xoş gəldin!</h2>
+          <p class="muted">Tədbirləri tap və qoşul.</p>
+        </div>
+        <div class="search-filter">
+          <input type="search" id="search-input" placeholder="Tədbir axtar..." aria-label="Tədbir axtar" />
+          <select id="filter-org" aria-label="Təşkilat üzrə filtr">
+            <option value="">Təşkilat</option>
+          </select>
+          <select id="filter-date" aria-label="Tarix üzrə filtr">
+            <option value="">Tarix</option>
+          </select>
+          <select id="filter-room" aria-label="Otaq üzrə filtr">
+            <option value="">Otaq</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="events-grid" class="grid"></div>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>Qoşulduğum tədbirlər</h3>
+          <button id="btn-view-registered" class="ghost">Hamısını gör</button>
+        </div>
+        <div id="registered-list" class="mini-list"></div>
+      </section>
+    </section>
+
+    <!-- Tədbir detalları -->
+    <section id="screen-event-details" class="screen hidden" aria-label="Tədbir detalları">
+      <button id="btn-back-dashboard" class="ghost">← Tədbirlərə qayıt</button>
+      <div class="card detail-card">
+        <h2 id="detail-title"></h2>
+        <p id="detail-meta" class="muted"></p>
+        <p id="detail-capacity"></p>
+        <p id="detail-org"></p>
+        <p id="detail-desc"></p>
+        <div class="actions">
+          <button id="btn-leave-event" class="ghost hidden">Ləğv et</button>
+          <button id="btn-register-event" class="primary">Qoşul</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Oxşar tədbirlər</h3>
+        <ul id="similar-events"></ul>
+      </div>
+    </section>
+
+    <!-- Təşkilatçı paneli -->
+    <section id="screen-organizer" class="screen hidden" aria-label="Təşkilatçı paneli">
+      <div class="section-head">
+        <h2>Təşkilatçı paneli</h2>
+        <button id="btn-open-create" class="primary ghost">+ Yeni tədbir</button>
+      </div>
+      <div id="org-events" class="grid"></div>
+      <div class="card">
+        <h3>Otaq əlçatanlığı</h3>
+        <p class="muted">Cədvələ bax (placeholder)</p>
+      </div>
+    </section>
+
+    <!-- Tədbir yarat -->
+    <section id="screen-create" class="screen hidden" aria-label="Tədbir yarat">
+      <button id="btn-back-org" class="ghost">← Geri</button>
+      <div class="card form-card">
+        <h2>Tədbir yarat</h2>
+        <label>Tədbirin adı
+          <input type="text" id="ce-name" required />
+        </label>
+        <label>Təsvir
+          <textarea id="ce-desc" rows="4"></textarea>
+        </label>
+        <div class="two-col">
+          <label>Tarix
+            <input type="date" id="ce-date" required />
+          </label>
+          <label>Başlama saatı
+            <input type="time" id="ce-start" required />
+          </label>
+          <label>Bitmə saatı
+            <input type="time" id="ce-end" required />
+          </label>
+        </div>
+        <label>Otaq
+          <select id="ce-room"></select>
+          <p id="room-availability" class="success"></p>
+        </label>
+        <label>Tutum
+          <input type="number" id="ce-capacity" min="1" required />
+        </label>
+        <label>Təşkilat
+          <select id="ce-org"></select>
+        </label>
+        <div class="actions">
+          <button id="btn-cancel-create" class="ghost">Ləğv et</button>
+          <button id="btn-submit-create" class="primary">Yarat</button>
+        </div>
+        <p id="create-error" class="error hidden"></p>
+        <p id="create-success" class="success hidden"></p>
+      </div>
+    </section>
+
+    <!-- Qoşulduğum tədbirlər səhifəsi -->
+    <section id="screen-registered-page" class="screen hidden" aria-label="Qoşulduğum tədbirlər">
+      <div class="section-head">
+        <h2>Qoşulduğum tədbirlər</h2>
+        <button id="btn-back-from-registered" class="ghost">← Geri</button>
+      </div>
+      <div id="registered-page-list" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal-registered" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-registered-title">
+    <div class="modal-content">
+      <div class="section-head">
+        <h3 id="modal-registered-title">Qoşulduğum tədbirlər</h3>
+        <button id="btn-close-registered" class="ghost">✕</button>
+      </div>
+      <div id="modal-registered-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
